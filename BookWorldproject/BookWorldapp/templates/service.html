@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/service.css' %}">
+
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f8f9fa;
+    color:#333;
+}
+
+.hero{
+    height:50vh;
+    background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:60px;
+}
+
+section{
+    padding:80px 10%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:50px;
+    color:#1e293b;
+}
+
+.services-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.service-box{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:0.3s;
+}
+
+.service-box:hover{
+    transform:translateY(-10px);
+}
+
+.service-box h3{
+    margin:15px 0;
+    color:#fbbf24;
+}
+
+.service-box p{
+    line-height:1.7;
+    color:#666;
+}
+
+footer{
+    background:#1e293b;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+
+
+
+<section class="hero">
+    <div>
+        <h1>Our Services</h1>
+        <p>Explore what BookWorld offers to readers and book lovers.</p>
+    </div>
+</section>
+
+<section>
+
+    <h2 class="section-title">What We Provide</h2>
+
+    <div class="services-container">
+
+        <div class="service-box">
+            <h3>📖 Book Management</h3>
+            <p>
+                Add, edit and organize your books easily in your personal library.
+            </p>
+        </div>
+
+        <div class="service-box">
+            <h3>🔍 Smart Search</h3>
+            <p>
+                Search books instantly by title, author or category.
+            </p>
+        </div>
+
+        <div class="service-box">
+            <h3>❤️ Liked Books</h3>
+            <p>
+                Save your favorite books and access them quickly anytime.
+            </p>
+        </div>
+
+        <div class="service-box">
+            <h3>📚 Categories</h3>
+            <p>
+                Organize books into different genres and collections.
+            </p>
+        </div>
+
+        <div class="service-box">
+            <h3>⭐ Reading List</h3>
+            <p>
+                Create and maintain a list of books you want to read.
+            </p>
+        </div>
+
+        <div class="service-box">
+            <h3>☁ Secure Storage</h3>
+            <p>
+                Store your book collection safely and access it anytime.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+{% endblock %}

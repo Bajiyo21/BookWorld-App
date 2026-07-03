@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - BookWorld</title>
+    <link rel="stylesheet" href="{% static 'css/search_results.css' %}">
+</head>
+<body>
+
+<header class="top-bar">
+    <h1 class="logo">BookWorld</h1>
+
+    <a href="/" class="home-btn">
+        ← Back Home
+    </a>
+</header>
+
+<div class="search-page">
+
+    <h2>Search Results</h2>
+
+    {% if query %}
+        <p class="search-query">
+            Results for "<strong>{{ query }}</strong>"
+        </p>
+    {% endif %}
+
+    <div class="books-grid">
+
+        {% for book in results %}
+
+        <div class="book-card">
+
+            <div class="book-image">
+
+                {% if book.image %}
+                    <img src="{{ book.image.url }}" alt="{{ book.title }}">
+                {% elif book.imageurl %}
+                    <img src="{{ book.imageurl }}" alt="{{ book.title }}">
+                {% else %}
+                    <img src="{% static 'images/default-book.jpg' %}" alt="No Cover">
+                {% endif %}
+
+            </div>
+
+            <div class="book-info">
+
+                <h3>{{ book.title }}</h3>
+
+                <p><strong>Author:</strong> {{ book.author }}</p>
+
+                <p><strong>Price:</strong> ₹{{ book.price }}</p>
+
+                <button class="view-btn">
+                    View Details
+                </button>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="no-results">
+            <h3>No books found 😔</h3>
+            <p>Try searching with another title or author.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

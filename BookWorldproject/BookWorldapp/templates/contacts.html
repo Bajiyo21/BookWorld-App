@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/contacts.css' %}">
+
+<section class="hero">
+    <div>
+        <h1>Contact Us</h1>
+        <p>We would love to hear from you.</p>
+    </div>
+</section>
+
+<section class="contact-section">
+
+    <h2 class="section-title">Get In Touch</h2>
+
+    <div class="contact-container">
+
+        <div class="contact-card">
+            <h3>📍 Address</h3>
+            <p>Kerala, India</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>📞 Phone</h3>
+            <p>+91 9876543210</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>📧 Email</h3>
+            <p>bookworld@gmail.com</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>🌐 Website</h3>
+            <p>www.bookworld.com</p>
+        </div>
+
+    </div>
+
+    <div class="message-box">
+
+        <h2>Send a Message</h2>
+
+        <form>
+            <input type="text" placeholder="Your Name" required>
+
+            <input type="email" placeholder="Your Email" required>
+
+            <input type="text" placeholder="Subject" required>
+
+            <textarea placeholder="Your Message" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 BookWorld. All Rights Reserved.</p>
+</footer>
+
+{% endblock %}

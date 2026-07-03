@@ -1,0 +1,69 @@
+
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+
+<div class="madem">
+
+<div class="auth-container">
+
+    <h2>Create Account</h2>
+    <p class="subtitle">Join BookWorld today</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="username"
+            placeholder="👤 Username"
+            required
+        >
+
+        <input
+            type="email"
+            name="email"
+            placeholder="📧 Email Address"
+            required
+        >
+
+        <input
+            type="password"
+            name="password1"
+            placeholder="🔒 Password"
+            required
+        >
+
+        <input
+            type="password"
+            name="password2"
+            placeholder="🔒 Confirm Password"
+            required
+        >
+
+        <button type="submit">
+            <i class="fa-solid fa-user-plus"></i>
+            Create Account
+        </button>
+
+    </form>
+
+    <div class="auth-footer">
+        Already have an account?
+        <a href="{% url 'login' %}">
+            Login
+        </a>
+    </div>
+
+</div>
+</div>
+

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/chatbot.css' %}">
+
+<div class="chatbot-page">
+
+    <div class="chat-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <i class="fa-solid fa-book-open"></i>
+                <h2>BookAI</h2>
+            </div>
+
+            <button class="new-chat">
+                <i class="fa-solid fa-plus"></i>
+                New Chat
+            </button>
+
+            <div class="chat-history">
+                <div class="history-item active">
+                    <i class="fa-regular fa-message"></i>
+                    New Conversation
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Main Chat -->
+        <main class="chat-main">
+
+            <header class="chat-header">
+
+                <div class="bot-info">
+
+                    <div class="bot-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+
+                    <div>
+                        <h3>BookAI Assistant</h3>
+                        <span>Powered by Ollama + Qwen</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="chat-box" id="chatBox">
+
+                <div class="message bot-message">
+
+                    <div class="avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+
+                    <div class="message-content">
+                        <p>
+                            👋 Hello! I'm BookAI.
+                            <br><br>
+                            Ask me anything about books.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="chat-input">
+
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Type your message..."
+                    autocomplete="off">
+
+                <button id="sendBtn" type="button">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="{% static 'js/chatbot.js' %}"></script>
+
+{% endblock %}

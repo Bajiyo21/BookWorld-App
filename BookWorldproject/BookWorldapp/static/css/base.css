@@ -1,0 +1,151 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+/* HEADER */
+
+.top-bar{
+    position:absolute;
+    top:20px;
+    left:0;
+    width:100%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:0 50px;
+    z-index:1000;
+}
+
+/* LOGO */
+
+.logo-container{
+    width: 200px;
+}
+
+.logo-container img{
+    width: 150px;
+    height: auto;
+}
+.logo-text{
+    font-size:32px;
+    font-weight:700;
+    color:#d4a017;
+    letter-spacing:1px;
+
+    text-shadow:
+        0 0 5px rgba(212,160,23,.4),
+        0 0 10px rgba(212,160,23,.2);
+}
+
+/* NAVBAR */
+
+nav{
+    display:flex;
+    gap:10px;
+
+    padding:12px 25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+
+    font-size:17px;
+    font-weight:600;
+
+    padding:8px 14px;
+    border-radius:20px;
+
+    transition:0.3s ease;
+}
+
+nav a:hover{
+    background:#d4a017;
+    color:black;
+}
+/* AUTH BUTTONS */
+
+.welcome-user{
+    color:#d4a017;
+    font-size:16px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-left:15px;
+}
+
+.login-btn,
+.register-btn,
+.logout-btn{
+    padding:8px 16px;
+    border-radius:20px;
+    transition:0.3s ease;
+}
+
+.login-btn{
+    border:2px solid #d4a017;
+    color:#d4a017;
+}
+
+.login-btn:hover{
+    background:#d4a017;
+    color:#000;
+}
+
+.register-btn{
+    background:#d4a017;
+    color:#000;
+}
+
+.register-btn:hover{
+    background:#f0c040;
+    color:#000;
+}
+
+.logout-btn{
+    background:#c0392b;
+    color:#fff;
+}
+
+.logout-btn:hover{
+    background:#e74c3c;
+    color:#fff;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .top-bar{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .logo-text{
+        font-size:24px;
+    }
+
+    nav{
+        gap:8px;
+        padding:10px 15px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    nav a{
+        font-size:14px;
+        padding:6px 10px;
+    }
+
+    .welcome-user{
+        width:100%;
+        justify-content:center;
+        margin:5px 0;
+    }
+}

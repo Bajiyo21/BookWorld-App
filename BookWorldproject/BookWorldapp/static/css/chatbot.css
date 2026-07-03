@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+.chatbot-page{
+    font-family:'Poppins',sans-serif;
+    background:#0b0f19;
+    min-height:100vh;
+    padding-top:90px;
+}
+
+/* Layout */
+
+.chat-container{
+    width:95%;
+    max-width:1500px;
+    height:calc(100vh - 120px);
+    margin:20px auto;
+    display:flex;
+    overflow:hidden;
+    border-radius:18px;
+    border:2px solid #d4af37;
+    box-shadow:0 0 25px rgba(212,175,55,.15);
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:280px;
+    background:#151b26;
+    border-right:1px solid rgba(212,175,55,.25);
+    display:flex;
+    flex-direction:column;
+    padding:25px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#d4af37;
+    margin-bottom:35px;
+}
+
+.logo i{
+    font-size:28px;
+}
+
+.logo h2{
+    font-size:28px;
+    font-weight:700;
+}
+
+.new-chat{
+    background:#d4af37;
+    color:#111;
+    border:none;
+    padding:14px;
+    border-radius:12px;
+    font-size:15px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.new-chat:hover{
+    transform:translateY(-2px);
+    background:#f0c94d;
+}
+
+.chat-history{
+    margin-top:35px;
+}
+
+.history-item{
+    padding:15px;
+    color:#ddd;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+    margin-bottom:10px;
+}
+
+.history-item:hover{
+    background:#202938;
+}
+
+.history-item.active{
+    background:#d4af37;
+    color:#111;
+}
+
+/* Main Chat */
+
+.chat-main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    background:#111827;
+}
+
+/* Header */
+
+.chat-header{
+    height:80px;
+    border-bottom:1px solid rgba(212,175,55,.2);
+    display:flex;
+    align-items:center;
+    padding:0 30px;
+    background:#151b26;
+}
+
+.bot-info{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.bot-avatar{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:#d4af37;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#111;
+    font-size:22px;
+}
+
+.bot-info h3{
+    color:white;
+}
+
+.bot-info span{
+    color:#d4af37;
+}
+
+/* Messages */
+
+.chat-box{
+    flex:1;
+    overflow-y:auto;
+    padding:30px;
+}
+
+.message{
+    display:flex;
+    margin-bottom:25px;
+}
+
+.avatar{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#d4af37;
+    color:#111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-right:15px;
+}
+
+.message-content{
+    background:#1d2636;
+    color:white;
+    padding:16px 20px;
+    border-radius:15px;
+    max-width:70%;
+    border-left:4px solid #d4af37;
+    line-height:1.8;
+}
+
+.user-message{
+    justify-content:flex-end;
+}
+
+.user-message .message-content{
+    background:#d4af37;
+    color:#111;
+    border-left:none;
+    border-right:4px solid #fff;
+}
+
+/* Input */
+
+.chat-input{
+    padding:20px;
+    display:flex;
+    gap:15px;
+    background:#151b26;
+    border-top:1px solid rgba(212,175,55,.2);
+}
+
+.chat-input input{
+    flex:1;
+    background:#222c3d;
+    border:1px solid rgba(212,175,55,.25);
+    border-radius:30px;
+    padding:15px 22px;
+    color:white;
+    outline:none;
+    font-size:15px;
+}
+
+.chat-input input:focus{
+    border-color:#d4af37;
+}
+
+.chat-input input::placeholder{
+    color:#aaa;
+}
+
+#sendBtn{
+    width:58px;
+    height:58px;
+    border:none;
+    border-radius:50%;
+    background:#d4af37;
+    color:#111;
+    cursor:pointer;
+    font-size:20px;
+    transition:.3s;
+}
+
+#sendBtn:hover{
+    transform:scale(1.08);
+    background:#f0c94d;
+}
+
+/* Scrollbar */
+
+.chat-box::-webkit-scrollbar{
+    width:8px;
+}
+
+.chat-box::-webkit-scrollbar-thumb{
+    background:#d4af37;
+    border-radius:20px;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.sidebar{
+    display:none;
+}
+
+.chat-container{
+    width:100%;
+    height:calc(100vh - 90px);
+    border-radius:0;
+}
+
+.message-content{
+    max-width:90%;
+}
+
+}

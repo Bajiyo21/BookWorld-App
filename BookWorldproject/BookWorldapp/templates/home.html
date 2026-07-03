@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <form action="{% url 'search_books' %}" method="GET" class="search-container">
+            <input
+                type="text"
+                name="q"
+                placeholder="Search books, authors..."
+                required
+            >
+            <button type="submit">🔍</button>
+        </form>
+        <h1>Welcome to BookWorld</h1>
+        <p>Your Personal Digital Library</p>
+        
+
+        <a href="#books" class="btn">
+            Explore Books
+        </a>
+        
+    </div>
+</section>
+<section class="genre-section" >
+    <p class="genre">
+        <i class="fa-solid fa-bookmark"></i>
+        Genre: {{ book.genre }}
+    </p>
+
+   <div class="genre-section">
+
+        
+        <div class="genre-list">
+
+            <a href="{% url 'home' %}">All</a>
+
+            {% for genre in genres %}
+                <a href="?genre={{ genre }}&#books">{{ genre }}</a>
+               
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+<!-- BOOKS SECTION -->
+
+<section class="books-section" id="books">
+
+    <h2 class="section-title">Book Collection</h2>
+
+    <div class="books-container">
+
+        {% for book in books %}
+        <div class="book-card">
+
+            {% if book.image %}
+            <div class="img1"><img src="{{ book.image.url }}" alt="{{ book.title }}"></div>
+            {% elif book.imageurl %}  
+            <div class="img1"><img src="{{ book.imageurl }}" alt="{{ book.title }}"></div>
+            {% else %}  
+              <p>No Image found</p>
+            {% endif %}  
+
+            <h3>{{ book.title }}</h3>
+
+            <p class="author">
+               <span class="authhead"><i class="fa-solid fa-user authhead"></i></span> Author: {{ book.author }}
+            </p>
+
+            <p class="price">
+                <span class="pricetag"><i class="fa-solid fa-tag"></i></span> Price:₹ {{ book.price }}
+            </p>
+            {% if user == book.owner %}
+                <div class="book-actions">
+                    <a href="{% url 'edit_book' book.id %}" class="edit-btn">
+                        <i class="fa-solid fa-pen"></i> Edit
+                    </a>
+                </div>
+            {% endif %}
+            
+
+        </div>
+        {% empty %}
+        <div class="empty-books">
+            <h3>No Books Available</h3>
+            <p>Add books from the admin panel.</p>
+        </div>
+        {% endfor %}
+        <div class="book-card add-book-card">
+            <a href="{% url 'add_book' %}">
+            <div class="add-icon">+</div>
+            <h3>Add New Book</h3>
+            <p>Click to add a book</p>
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 BookWorld. All Rights Reserved.</p>
+</footer>
+
+
+
+{% endblock %}
